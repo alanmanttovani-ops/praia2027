@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operação Praia 2027 | Contagem Regressiva</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Outfit (Títulos vibrantes) e Plus Jakarta Sans (Corpo legível) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+            },
+            waveSlide: {
+              '0%': { transform: 'translateX(0)' },
+              '50%': { transform: 'translateX(-25px)' },
+              '100%': { transform: 'translateX(0)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.85', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.06)' },
+            }
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'wave-slide': 'waveSlide 8s ease-in-out infinite',
+            'wave-slide-rev': 'waveSlide 11s ease-in-out infinite reverse',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fundo tropical combinando céu de verão, pôr do sol suave e mar azul-turquesa */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(165deg, #0284c7 0%, #0ea5e9 28%, #38bdf8 52%, #fb923c 82%, #facc15 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Efeito Glassmorphism refinado para os cards */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 20px 45px rgba(2, 50, 90, 0.18);
+    }
+
+    .glass-card-number {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.88) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 28px rgba(3, 105, 161, 0.22);
+    }
+
+    /* Scrollbar sutil para modais */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(14, 165, 233, 0.5);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative text-slate-900 flex flex-col justify-between min-h-screen selection:bg-amber-300 selection:text-sky-950">
+
+  <!-- ================= ELEMENTOS DECORATIVOS DE FUNDO (SOL E COQUEIROS SVG) ================= -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <!-- Sol brilhante no canto superior direito -->
+    <div class="absolute -top-12 -right-12 sm:top-6 sm:right-12 animate-pulse-glow">
+      <svg width="210" height="210" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-40 h-40 sm:w-56 sm:h-56 opacity-90">
+        <circle cx="100" cy="100" r="95" fill="url(#sunGlow)" fill-opacity="0.35"/>
+        <circle cx="100" cy="100" r="68" fill="url(#sunCore)"/>
+        <defs>
+          <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 100) rotate(90) scale(95)">
+            <stop stop-color="#FEF08A"/>
+            <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sunCore" x1="50" y1="40" x2="150" y2="160" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FEF08A"/>
+            <stop offset="0.5" stop-color="#FACC15"/>
+            <stop offset="1" stop-color="#FB923C"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Silhueta de Coqueiro Esquerdo -->
+    <svg class="hidden md:block absolute bottom-16 -left-8 w-64 h-80 opacity-25 text-sky-950 animate-float-slow" viewBox="0 0 250 320" fill="currentColor">
+      <path d="M95 320 C90 230, 105 160, 130 100 C135 90, 145 92, 142 104 C122 165, 115 235, 122 320 Z"/>
+      <!-- Folhas -->
+      <path d="M135 98 C95 65, 45 72, 12 105 C50 92, 92 92, 135 98 Z"/>
+      <path d="M135 98 C80 42, 35 35, 5 52 C48 52, 92 68, 135 98 Z"/>
+      <path d="M135 98 C125 45, 95 15, 65 8 C98 28, 118 58, 135 98 Z"/>
+      <path d="M137 98 C168 42, 208 32, 242 48 C202 50, 168 68, 137 98 Z"/>
+      <path d="M137 98 C185 68, 222 82, 246 116 C212 96, 174 92, 137 98 Z"/>
+      <circle cx="129" cy="108" r="6"/>
+      <circle cx="141" cy="110" r="6"/>
+      <circle cx="135" cy="117" r="6"/>
+    </svg>
+  </div>
+
+  <!-- ================= BARRA SUPERIOR / BOTÃO DE CONFIGURAÇÃO ================= -->
+  <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-5 flex items-center justify-between">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/25 backdrop-blur-md border border-white/40 text-white text-xs sm:text-sm font-semibold shadow-sm">
+      <!-- Ícone de Prancha / Sol SVG -->
+      <svg class="w-4 h-4 text-amber-200" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 15a5 5 0 100-10 5 5 0 000 10zm0 2a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zM4.22 5.64a1 1 0 011.42 0l1.41 1.41a1 1 0 11-1.41 1.42L4.22 7.05a1 1 0 010-1.41zm12.73 12.73a1 1 0 011.41 0l1.42 1.41a1 1 0 11-1.42 1.42l-1.41-1.42a1 1 0 010-1.41zM2 12a1 1 0 011-1h2a1 1 0 110 2H3a1 1 0 01-1-1zm17 0a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zM5.64 19.78a1 1 0 010-1.42l1.41-1.41a1 1 0 011.42 1.41l-1.42 1.42a1 1 0 01-1.41 0zM18.36 7.05a1 1 0 010-1.41l1.42-1.42a1 1 0 111.41 1.42L19.78 7.05a1 1 0 01-1.42 0z"/>
+      </svg>
+      <span id="badgeTargetDate">15/01/2027</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Botão rápido de Copiar Link caso personalizado -->
+      <button id="btnQuickCopyLink" type="button" title="Copiar link desta contagem" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/20 hover:bg-white/35 active:scale-95 transition text-white text-xs sm:text-sm font-medium backdrop-blur-md border border-white/35 shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+        </svg>
+        <span class="hidden sm:inline">Link da Galera</span>
+      </button>
+
+      <!-- Botão Engrenagem (Personalização) -->
+      <button id="btnOpenSettings" type="button" aria-label="Personalizar Viagem" title="Personalizar Nome, Destino e Horário" class="p-2.5 rounded-full bg-white/25 hover:bg-white/40 active:scale-95 transition text-white backdrop-blur-md border border-white/40 shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 w-full max-w-4xl mx-auto">
+
+    <!-- Card Principal com Glassmorphism -->
+    <section class="glass-panel w-full rounded-3xl p-5 sm:p-8 md:p-10 text-center">
+
+      <!-- Ilustração Tropical no Topo do Card -->
+      <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-amber-300/90 text-sky-950 font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm mb-4">
+        <span>🏖️ Contagem Oficial da Viagem</span>
+      </div>
+
+      <!-- Título e Subtítulo/Destino -->
+      <h1 id="tripTitleDisplay" class="font-display font-black text-3xl sm:text-5xl md:text-6xl text-white drop-shadow-[0_3px_12px_rgba(2,62,115,0.35)] tracking-tight leading-tight">
+        Operação Praia 2027
+      </h1>
+
+      <p id="tripDestinationDisplay" class="mt-2 sm:mt-3 text-base sm:text-xl font-semibold text-amber-100 drop-shadow-sm flex items-center justify-center gap-2 flex-wrap">
+        <span>Pé na areia, amigos &amp; resenha!</span>
+      </p>
+
+      <!-- ================= CONTAINER DA CONTAGEM REGRESSIVA ATIVA ================= -->
+      <div id="countdownActiveSection" class="mt-7 sm:mt-9">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+          <!-- DIAS -->
+          <div class="glass-card-number rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center transition-transform hover:-translate-y-1">
+            <span id="numDays" class="font-display font-black text-4xl sm:text-5xl md:text-6xl text-sky-700 tabular-nums leading-none">--</span>
+            <span class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-sky-900/70">Dias</span>
+          </div>
+
+          <!-- HORAS -->
+          <div class="glass-card-number rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center transition-transform hover:-translate-y-1">
+            <span id="numHours" class="font-display font-black text-4xl sm:text-5xl md:text-6xl text-sky-700 tabular-nums leading-none">--</span>
+            <span class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-sky-900/70">Horas</span>
+          </div>
+
+          <!-- MINUTOS -->
+          <div class="glass-card-number rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center transition-transform hover:-translate-y-1">
+            <span id="numMinutes" class="font-display font-black text-4xl sm:text-5xl md:text-6xl text-sky-700 tabular-nums leading-none">--</span>
+            <span class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-sky-900/70">Minutos</span>
+          </div>
+
+          <!-- SEGUNDOS -->
+          <div class="glass-card-number rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center relative overflow-hidden transition-transform hover:-translate-y-1">
+            <span id="numSeconds" class="font-display font-black text-4xl sm:text-5xl md:text-6xl text-orange-500 tabular-nums leading-none">--</span>
+            <span class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-orange-600/80">Segundos</span>
+          </div>
+        </div>
+
+        <!-- Indicadores Extras Divertidos (Sextas-feiras / Finais de Semana / Horas Totais) -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
+          <div class="px-3.5 py-2 rounded-2xl bg-sky-950/35 text-white font-semibold backdrop-blur-sm border border-white/25 flex items-center gap-2">
+            <span>🍻</span>
+            <span id="fridaysLeftText">Faltam -- sextas-feiras!</span>
+          </div>
+          <div class="px-3.5 py-2 rounded-2xl bg-sky-950/35 text-white font-semibold backdrop-blur-sm border border-white/25 flex items-center gap-2">
+            <span>🌴</span>
+            <span id="weekendsLeftText">-- finais de semana até o mar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TELA COMEMORATIVA (QUANDO 15/01/2027 CHEGAR!) ================= -->
+      <div id="countdownArrivedSection" class="hidden mt-7 sm:mt-9 py-8 px-5 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-300 to-orange-400 text-sky-950 shadow-xl border-2 border-white">
+        <div class="text-5xl sm:text-6xl mb-3">🏖️🥳🌊</div>
+        <h2 class="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight">
+          CHEGOU O GRANDE DIA! Partiu Praia!
+        </h2>
+        <p class="mt-2 text-sm sm:text-lg font-semibold text-sky-900">
+          Protetor solar na cara, cooler gelado e pé na areia com a galera!
+        </p>
+      </div>
+
+      <!-- ================= FRASE DIVERTIDA DA GALERA ================= -->
+      <div class="mt-6 max-w-xl mx-auto bg-white/25 backdrop-blur-md border border-white/40 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+        <p id="funPhraseDisplay" class="text-white font-medium text-sm sm:text-base text-left leading-snug drop-shadow-sm">
+          "Já separei a roupa de banho, só falta o dia 15/01/2027 chegar!"
+        </p>
+        <button id="btnNextPhrase" type="button" title="Sortear outra frase de verão" class="shrink-0 p-2.5 rounded-xl bg-white/30 hover:bg-white/50 active:scale-90 transition text-white border border-white/40" aria-label="Sortear nova frase">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- ================= BOTÕES DE AÇÃO: WHATSAPP COM IMAGEM & PRÉVIA DO CARD ================= -->
+      <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <!-- Botão Principal WhatsApp -->
+        <button id="btnShareWhatsAppImage" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] transition-all text-white font-display font-extrabold text-base sm:text-lg shadow-[0_12px_28px_rgba(37,211,102,0.42)] border-2 border-white/60 cursor-pointer">
+          <!-- Ícone WhatsApp SVG -->
+          <svg class="w-6 h-6 shrink-0 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.508 0-9.987 4.479-9.987 9.988 0 1.763.459 3.479 1.332 4.991L2 22l5.155-1.352c1.458.796 3.101 1.216 4.876 1.216 5.509 0 9.988-4.479 9.988-9.988 0-2.669-1.039-5.178-2.926-7.064C17.207 2.925 14.699 2 12.031 2zm5.821 14.129c-.246.693-1.434 1.326-1.988 1.409-.513.077-1.163.11-1.879-.118-.435-.138-.993-.323-1.711-.633-3.012-1.3-4.979-4.337-5.13-4.538-.15-.201-1.226-1.632-1.226-3.113 0-1.481.775-2.209 1.051-2.511.276-.301.602-.377.803-.377.201 0 .401.002.577.01.185.009.433-.07.678.518.251.603.854 2.084.929 2.235.075.151.126.327.025.527-.101.201-.151.326-.301.502-.151.176-.317.393-.452.528-.151.15-.308.313-.132.615.175.301.78 1.287 1.675 2.085 1.151 1.026 2.121 1.344 2.423 1.495.301.151.477.126.653-.075.176-.201.753-.879.954-1.18.201-.301.402-.251.678-.151.276.1 1.758.829 2.059.979.301.151.502.226.577.352.076.125.076.728-.17 1.421z"/>
+          </svg>
+          <span id="btnShareMainText">Mandar Status em Imagem no WhatsApp</span>
+        </button>
+
+        <!-- Botão Secundário: Ver Prévia / Baixar Card -->
+        <button id="btnPreviewCard" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-white/25 hover:bg-white/40 active:scale-[0.98] transition text-white font-semibold text-sm sm:text-base backdrop-blur-md border border-white/45 shadow-sm cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>Ver Prévia do Card</span>
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs text-white/85 font-medium">
+        ✨ Gera na hora uma imagem atualizada com os dias, horas e segundos exatos!
+      </p>
+    </section>
+  </main>
+
+  <!-- ================= ONDAS ANIMADAS EM SVG NO RODAPÉ ================= -->
+  <footer class="relative z-10 w-full mt-4 overflow-hidden">
+    <div class="relative w-full h-24 sm:h-32">
+      <!-- Onda Traseira -->
+      <svg class="absolute bottom-0 left-0 w-[115%] max-w-none h-24 sm:h-32 text-cyan-500/45 animate-wave-slide-rev" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,64L80,74.7C160,85,320,107,480,101.3C640,96,800,64,960,53.3C1120,43,1280,53,1360,58.7L1440,64L1440,160L1360,160C1280,160,1120,160,960,160C800,160,640,160,480,160C320,160,160,160,80,160L0,160Z"></path>
+      </svg>
+      <!-- Onda Intermediária -->
+      <svg class="absolute bottom-0 left-0 w-[115%] max-w-none h-20 sm:h-28 text-sky-600/55 animate-wave-slide" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,96L80,90.7C160,85,320,75,480,85.3C640,96,800,128,960,128C1120,128,1280,96,1360,80L1440,64L1440,160L1360,160C1280,160,1120,160,960,160C800,160,640,160,480,160C320,160,160,160,80,160L0,160Z"></path>
+      </svg>
+      <!-- Faixa de Areia Dourada Suave na Base -->
+      <svg class="absolute bottom-0 left-0 w-full h-12 sm:h-16 text-amber-200/90" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,45 C360,85 1080,10 1440,55 L1440,100 L0,100 Z"></path>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- Canvas oculto de alta resolução (1080x1350) para desenhar a arte do WhatsApp -->
+  <canvas id="shareCardCanvas" width="1080" height="1350" class="hidden"></canvas>
+
+  <!-- ================= MODAL DE PRÉ-VISUALIZAÇÃO E COMPARTILHAMENTO DO CARD ================= -->
+  <div id="cardPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sky-950/75 backdrop-blur-md">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-sky-100 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Status Pronto para Enviar! 📸</h3>
+          <p class="text-xs text-slate-500">Imagem gerada em tempo real para o grupo</p>
+        </div>
+        <button id="btnClosePreviewModal" type="button" class="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Imagem Gerada -->
+      <div class="mt-4 rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-sky-50 flex items-center justify-center">
+        <img id="generatedCardPreviewImg" src="" alt="Card da Contagem Regressiva" class="w-full h-auto max-h-[50vh] object-contain" />
+      </div>
+
+      <!-- Dica rápida para WhatsApp Web / Google Sites -->
+      <p id="previewModalHelperText" class="mt-3 text-xs text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center">
+        💡 No computador: clique em <strong>Copiar Imagem</strong> e dê <strong>Ctrl+V</strong> direto na conversa do WhatsApp Web!
+      </p>
+
+      <!-- 3 Opções Práticas + Compartilhamento Nativo caso suportado -->
+      <div class="mt-4 grid grid-cols-1 gap-2.5">
+        <!-- Botão Compartilhar Direto (exibido caso Web Share API de arquivos esteja disponível) -->
+        <button id="btnModalNativeShare" type="button" class="hidden w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display font-bold text-sm sm:text-base items-center justify-center gap-2 shadow-md transition">
+          <span>📲 Enviar Imagem Direto no WhatsApp</span>
+        </button>
+
+        <!-- 1. Copiar Imagem para Área de Transferência -->
+        <button id="btnCopyImageClipboard" type="button" class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+          </svg>
+          <span>Copiar Imagem (Ctrl+V no WhatsApp)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- 2. Baixar Imagem PNG -->
+          <button id="btnDownloadImagePng" type="button" class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Baixar PNG</span>
+          </button>
+
+          <!-- 3. Abrir WhatsApp com Texto -->
+          <a id="btnOpenWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-emerald-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-[#25D366]/40 transition">
+            <span>Abrir WhatsApp</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE CONFIGURAÇÃO / PERSONALIZAÇÃO DA VIAGEM ================= -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sky-950/75 backdrop-blur-md">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-sky-100 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">⚙️ Personalizar Viagem</h3>
+          <p class="text-xs text-slate-500">Ajuste os detalhes e copie o link para o grupo</p>
+        </div>
+        <button id="btnCloseSettingsModal" type="button" class="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="mt-4 space-y-4">
+        <div>
+          <label for="inputTripTitle" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nome da Viagem</label>
+          <input id="inputTripTitle" type="text" maxlength="45" placeholder="Ex: Operação Praia 2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm font-medium text-slate-900" />
+        </div>
+
+        <div>
+          <label for="inputTripDest" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Destino / Praia / Subtítulo</label>
+          <input id="inputTripDest" type="text" maxlength="60" placeholder="Ex: Arraial do Cabo - Pé na areia!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm font-medium text-slate-900" />
+        </div>
+
+        <div>
+          <label for="inputDepartureTime" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Horário de Saída em 15/01/2027</label>
+          <input id="inputDepartureTime" type="time" value="00:00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm font-medium text-slate-900" />
+          <p class="mt-1 text-[11px] text-slate-400">Data fixa da viagem: 15 de Janeiro de 2027</p>
+        </div>
+
+        <div>
+          <label for="inputCustomPhrase" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Frase Fixa da Galera (opcional)</label>
+          <input id="inputCustomPhrase" type="text" maxlength="95" placeholder="Deixe em branco para usar frases sortidas de verão" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm font-medium text-slate-900" />
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2">
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-display font-bold text-sm shadow-sm transition">
+            Salvar Alterações
+          </button>
+
+          <button id="btnSaveAndCopyLink" type="button" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-sky-950 font-display font-bold text-sm flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span>Salvar &amp; Copiar Link da Galera</span>
+          </button>
+
+          <button id="btnResetDefaults" type="button" class="w-full py-2 text-xs text-slate-400 hover:text-slate-600 underline transition">
+            Restaurar valores originais
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TOAST DE FEEDBACK (SEM USAR ALERT!) ================= -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 px-5 py-3 rounded-2xl bg-slate-900/95 text-white text-sm font-semibold shadow-xl border border-white/15 flex items-center gap-2.5">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Link copiado!</span>
+  </div>
+
+  <!-- ================= JAVASCRIPT PURO ================= -->
+  <script>
+    /**
+     * =========================================================================
+     * BLOCO CONFIG - EDITE AQUI SE QUISER MUDAR OS VALORES PADRÃO NO CÓDIGO
+     * =========================================================================
+     * - defaultTargetDate: Data e hora alvo no formato ISO 'YYYY-MM-DDTHH:mm:ss'
+     * - defaultTitle: Título principal exibido na página e na arte do WhatsApp
+     * - defaultDestination: Subtítulo ou nome da praia/destino
+     * - phrases: Lista de frases bem-humoradas para o grupo entrar no clima
+     */
+    const CONFIG = {
+      fixedDatePart: '2027-01-15',
+      defaultTimePart: '00:00',
+      defaultTargetDate: '2027-01-15T00:00:00',
+      defaultTitle: 'Operação Praia 2027',
+      defaultDestination: 'Pé na areia, amigos & resenha!',
+      storageKey: 'operacao_praia_2027_config_v1',
+      phrases: [
+        'Já separei a roupa de banho, só falta o dia 15/01/2027 chegar! 🩱🩳',
+        'Meta oficial do grupo: zero boletos, 100% mar, sol e cooler gelado! 🧊🏖️',
+        'Quem não for vai ficar só vendo as fotos no grupo! 📸🌴',
+        'Contando cada segundo pro nosso pé na areia em 15/01/2027! 🌊☀️',
+        'Protetor solar, óculos escuro e aquela resenha histórica garantida! 😎🍹',
+        'Aviso aos navegantes: a contagem pro melhor verão das nossas vidas tá on! 🚤🔥',
+        'Trabalhando fisicamente aqui, mas mentalmente já estou na praia com vocês! 🥥🏝️'
+      ]
+    };
+
+    // Estado atual da aplicação
+    const state = {
+      title: CONFIG.defaultTitle,
+      destination: CONFIG.defaultDestination,
+      timePart: CONFIG.defaultTimePart,
+      customPhrase: '',
+      currentPhraseIndex: 0,
+      lastGeneratedBlob: null,
+      lastGeneratedDataUrl: '',
+      countdown: {
+        arrived: false,
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        fridaysLeft: 0,
+        weekendsLeft: 0
+      }
+    };
+
+    // Referências de elementos do DOM
+    const els = {
+      badgeTargetDate: document.getElementById('badgeTargetDate'),
+      tripTitleDisplay: document.getElementById('tripTitleDisplay'),
+      tripDestinationDisplay: document.getElementById('tripDestinationDisplay'),
+      numDays: document.getElementById('numDays'),
+      numHours: document.getElementById('numHours'),
+      numMinutes: document.getElementById('numMinutes'),
+      numSeconds: document.getElementById('numSeconds'),
+      fridaysLeftText: document.getElementById('fridaysLeftText'),
+      weekendsLeftText: document.getElementById('weekendsLeftText'),
+      countdownActiveSection: document.getElementById('countdownActiveSection'),
+      countdownArrivedSection: document.getElementById('countdownArrivedSection'),
+      funPhraseDisplay: document.getElementById('funPhraseDisplay'),
+      btnNextPhrase: document.getElementById('btnNextPhrase'),
+      btnShareWhatsAppImage: document.getElementById('btnShareWhatsAppImage'),
+      btnShareMainText: document.getElementById('btnShareMainText'),
+      btnPreviewCard: document.getElementById('btnPreviewCard'),
+      shareCardCanvas: document.getElementById('shareCardCanvas'),
+
+      // Modal de Prévia
+      cardPreviewModal: document.getElementById('cardPreviewModal'),
+      btnClosePreviewModal: document.getElementById('btnClosePreviewModal'),
+      generatedCardPreviewImg: document.getElementById('generatedCardPreviewImg'),
+      btnModalNativeShare: document.getElementById('btnModalNativeShare'),
+      btnCopyImageClipboard: document.getElementById('btnCopyImageClipboard'),
+      btnDownloadImagePng: document.getElementById('btnDownloadImagePng'),
+      btnOpenWhatsAppLink: document.getElementById('btnOpenWhatsAppLink'),
+
+      // Modal de Configurações
+      btnOpenSettings: document.getElementById('btnOpenSettings'),
+      btnQuickCopyLink: document.getElementById('btnQuickCopyLink'),
+      settingsModal: document.getElementById('settingsModal'),
+      btnCloseSettingsModal: document.getElementById('btnCloseSettingsModal'),
+      settingsForm: document.getElementById('settingsForm'),
+      inputTripTitle: document.getElementById('inputTripTitle'),
+      inputTripDest: document.getElementById('inputTripDest'),
+      inputDepartureTime: document.getElementById('inputDepartureTime'),
+      inputCustomPhrase: document.getElementById('inputCustomPhrase'),
+      btnSaveAndCopyLink: document.getElementById('btnSaveAndCopyLink'),
+      btnResetDefaults: document.getElementById('btnResetDefaults'),
+
+      // Toast
+      toastNotification: document.getElementById('toastNotification'),
+      toastIcon: document.getElementById('toastIcon'),
+      toastMessage: document.getElementById('toastMessage')
+    };
+
+    let toastTimeout = null;
+
+    /**
+     * Exibe notificação amigável na tela sem usar alert()
+     */
+    function showToast(message, icon = '✅') {
+      els.toastIcon.textContent = icon;
+      els.toastMessage.textContent = message;
+      els.toastNotification.classList.remove('opacity-0', 'translate-y-4');
+      els.toastNotification.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        els.toastNotification.classList.add('opacity-0', 'translate-y-4');
+        els.toastNotification.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    /**
+     * Copia texto para a área de transferência com fallback seguro para iframes (como Google Sites)
+     */
+    function copyTextSafe(text) {
+      try {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        if (copied) return Promise.resolve(true);
+      } catch (err) {
+        // Continua para tentativa via Clipboard API moderna
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+      }
+      return Promise.resolve(false);
+    }
+
+    /**
+     * Carrega configurações salvas no localStorage e sobrescreve com Query Params da URL (se houver)
+     */
+    function loadConfiguration() {
+      // 1. Tenta carregar do localStorage
+      try {
+        const savedRaw = localStorage.getItem(CONFIG.storageKey);
+        if (savedRaw) {
+          const saved = JSON.parse(savedRaw);
+          if (saved.title) state.title = saved.title;
+          if (saved.destination) state.destination = saved.destination;
+          if (saved.timePart) state.timePart = saved.timePart;
+          if (typeof saved.customPhrase === 'string') state.customPhrase = saved.customPhrase;
+        }
+      } catch (e) {
+        // Ignora erro caso localStorage esteja bloqueado no iframe
+      }
+
+      // 2. Verifica parâmetros da URL (?t=Titulo&d=Destino&h=06:00&f=Frase)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('t')) state.title = params.get('t').slice(0, 45);
+        if (params.get('d')) state.destination = params.get('d').slice(0, 60);
+        if (params.get('h') && /^\d{2}:\d{2}$/.test(params.get('h'))) {
+          state.timePart = params.get('h');
+        }
+        if (params.get('f')) state.customPhrase = params.get('f').slice(0, 95);
+      } catch (e) {
+        // Ignora erro de URL
+      }
+
+      // Escolhe uma frase inicial aleatória
+      state.currentPhraseIndex = Math.floor(Math.random() * CONFIG.phrases.length);
+      applyConfigurationToUI();
+    }
+
+    /**
+     * Salva estado no localStorage e atualiza query params na URL sem recarregar a página
+     */
+    function persistConfiguration() {
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify({
+          title: state.title,
+          destination: state.destination,
+          timePart: state.timePart,
+          customPhrase: state.customPhrase
+        }));
+      } catch (e) {
+        // Ignora se cookies/storage de terceiros estiverem desativados
+      }
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('t', state.title);
+        url.searchParams.set('d', state.destination);
+        url.searchParams.set('h', state.timePart);
+        if (state.customPhrase.trim()) {
+          url.searchParams.set('f', state.customPhrase.trim());
+        } else {
+          url.searchParams.delete('f');
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {
+        // Ignora em ambientes sandboxed sem permissão de replaceState
+      }
+    }
+
+    /**
+     * Gera o link compartilhável com todos os parâmetros personalizados
+     */
+    function buildShareablePageUrl() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('t', state.title);
+        url.searchParams.set('d', state.destination);
+        url.searchParams.set('h', state.timePart);
+        if (state.customPhrase.trim()) {
+          url.searchParams.set('f', state.customPhrase.trim());
+        } else {
+          url.searchParams.delete('f');
+        }
+        return url.toString();
+      } catch (e) {
+        return window.location.href;
+      }
+    }
+
+    /**
+     * Retorna a frase ativa atualmente (personalizada ou da lista rotativa)
+     */
+    function getActivePhrase() {
+      if (state.customPhrase && state.customPhrase.trim().length > 0) {
+        return state.customPhrase.trim();
+      }
+      return CONFIG.phrases[state.currentPhraseIndex % CONFIG.phrases.length];
+    }
+
+    /**
+     * Atualiza textos da interface com base no estado atual
+     */
+    function applyConfigurationToUI() {
+      els.tripTitleDisplay.textContent = state.title;
+      els.tripDestinationDisplay.textContent = state.destination;
+      document.title = `${state.title} | 15/01/2027`;
+
+      const timeSuffix = state.timePart && state.timePart !== '00:00' ? ` às ${state.timePart}` : '';
+      els.badgeTargetDate.textContent = `15/01/2027${timeSuffix}`;
+
+      els.funPhraseDisplay.textContent = `"${getActivePhrase()}"`;
+
+      // Esconde botão de sortear caso haja uma frase fixa personalizada
+      if (state.customPhrase && state.customPhrase.trim().length > 0) {
+        els.btnNextPhrase.classList.add('hidden');
+      } else {
+        els.btnNextPhrase.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Retorna o objeto Date exato de 15/01/2027 com o horário configurado
+     */
+    function getTargetDateObject() {
+      const safeTime = /^\d{2}:\d{2}$/.test(state.timePart) ? state.timePart : '00:00';
+      return new Date(`${CONFIG.fixedDatePart}T${safeTime}:00`);
+    }
+
+    /**
+     * Conta quantas sextas-feiras e quantos sábados (finais de semana) existem entre agora e a data alvo
+     */
+    function countFridaysAndWeekends(now, target) {
+      if (target <= now) return { fridays: 0, weekends: 0 };
+
+      let fridays = 0;
+      let weekends = 0;
+      const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const endDay = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+
+      // Avança dia a dia (operação super leve: ~35 a 400 iterações)
+      while (cursor < endDay) {
+        cursor.setDate(cursor.getDate() + 1);
+        const dayOfWeek = cursor.getDay();
+        if (dayOfWeek === 5) fridays++;
+        if (dayOfWeek === 6) weekends++;
+      }
+
+      return { fridays, weekends };
+    }
+
+    /**
+     * Atualiza o placar da contagem regressiva a cada segundo
+     */
+    function updateCountdown() {
+      const now = new Date();
+      const target = getTargetDateObject();
+      const diffMs = target.getTime() - now.getTime();
+
+      if (diffMs <= 0) {
+        state.countdown.arrived = true;
+        state.countdown.days = 0;
+        state.countdown.hours = 0;
+        state.countdown.minutes = 0;
+        state.countdown.seconds = 0;
+        state.countdown.fridaysLeft = 0;
+        state.countdown.weekendsLeft = 0;
+
+        els.countdownActiveSection.classList.add('hidden');
+        els.countdownArrivedSection.classList.remove('hidden');
+        return;
+      }
+
+      state.countdown.arrived = false;
+      els.countdownActiveSection.classList.remove('hidden');
+      els.countdownArrivedSection.classList.add('hidden');
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const extras = countFridaysAndWeekends(now, target);
+
+      state.countdown.days = days;
+      state.countdown.hours = hours;
+      state.countdown.minutes = minutes;
+      state.countdown.seconds = seconds;
+      state.countdown.fridaysLeft = extras.fridays;
+      state.countdown.weekendsLeft = extras.weekends;
+
+      els.numDays.textContent = String(days).padStart(2, '0');
+      els.numHours.textContent = String(hours).padStart(2, '0');
+      els.numMinutes.textContent = String(minutes).padStart(2, '0');
+      els.numSeconds.textContent = String(seconds).padStart(2, '0');
+
+      els.fridaysLeftText.textContent = extras.fridays === 1
+        ? 'Falta só 1 sexta-feira!'
+        : `Faltam ${extras.fridays} sextas-feiras!`;
+
+      els.weekendsLeftText.textContent = extras.weekends === 1
+        ? '1 final de semana até o mar'
+        : `${extras.weekends} finais de semana até o mar`;
+    }
+
+    /**
+     * =========================================================================
+     * GERADOR DE IMAGEM EM HTML5 CANVAS (1080x1350px - Proporção ideal WhatsApp)
+     * =========================================================================
+     */
+
+    // Utilitário para desenhar retângulos com cantos arredondados no Canvas
+    function drawRoundedRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    // Utilitário para quebrar texto longo em múltiplas linhas centralizadas no Canvas
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+      const words = text.split(' ');
+      let line = '';
+      const lines = [];
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+
+      const finalLines = lines.slice(0, maxLines);
+      finalLines.forEach((l, i) => {
+        ctx.fillText(l, x, y + i * lineHeight);
+      });
+      return finalLines.length;
+    }
+
+    // Desenha silhueta estilizada de coqueiro tropical no Canvas
+    function drawPalmTree(ctx, baseX, baseY, scale = 1, flip = false) {
+      ctx.save();
+      ctx.translate(baseX, baseY);
+      ctx.scale(flip ? -scale : scale, scale);
+
+      // Tronco curvo
+      ctx.fillStyle = 'rgba(7, 45, 78, 0.26)';
+      ctx.beginPath();
+      ctx.moveTo(-18, 0);
+      ctx.quadraticCurveTo(-5, -180, 48, -330);
+      ctx.lineTo(66, -325);
+      ctx.quadraticCurveTo(18, -175, 16, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Copa de folhas
+      const topX = 56;
+      const topY = -328;
+      const leaves = [
+        { cx1: -30, cy1: -385, ex: -125, ey: -315, cx2: -35, cy2: -340 },
+        { cx1: -45, cy1: -435, ex: -135, ey: -400, cx2: -35, cy2: -385 },
+        { cx1: 15, cy1: -455, ex: -35, ey: -480, cx2: 35, cy2: -415 },
+        { cx1: 120, cy1: -440, ex: 195, ey: -390, cx2: 115, cy2: -380 },
+        { cx1: 140, cy1: -385, ex: 205, ey: -300, cx2: 120, cy2: -335 }
+      ];
+
+      leaves.forEach(leaf => {
+        ctx.beginPath();
+        ctx.moveTo(topX, topY);
+        ctx.quadraticCurveTo(leaf.cx1, leaf.cy1, leaf.ex, leaf.ey);
+        ctx.quadraticCurveTo(leaf.cx2, leaf.cy2, topX, topY);
+        ctx.fill();
+      });
+
+      ctx.restore();
+    }
+
+    /**
+     * Renderiza o card completo de 1080x1350 no Canvas com os números exatos do clique
+     */
+    async function renderBeachStatusCanvas() {
+      // Garante que as fontes do Google Fonts já estejam carregadas antes de desenhar
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+
+      updateCountdown();
+
+      const canvas = els.shareCardCanvas;
+      const ctx = canvas.getContext('2d');
+      const W = 1080;
+      const H = 1350;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Céu Tropical Solar (Gradiente vibrante)
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+      skyGrad.addColorStop(0, '#0284c7');
+      skyGrad.addColorStop(0.35, '#0ea5e9');
+      skyGrad.addColorStop(0.66, '#38bdf8');
+      skyGrad.addColorStop(0.86, '#fb923c');
+      skyGrad.addColorStop(1, '#fde047');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Sol Brilhante no Horizonte Direito
+      const sunX = 880;
+      const sunY = 210;
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 30, sunX, sunY, 270);
+      sunGlow.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
+      sunGlow.addColorStop(0.4, 'rgba(253, 224, 71, 0.55)');
+      sunGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 270, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 95, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Coqueiros Tropicais nas Laterais
+      drawPalmTree(ctx, 90, 1185, 1.15, false);
+      drawPalmTree(ctx, 995, 1200, 1.0, true);
+
+      // 4. Ondas do Mar Azul-Turquesa + Faixa de Areia Dourada no Rodapé
+      // Onda de trás
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath();
+      ctx.moveTo(0, 1085);
+      ctx.bezierCurveTo(280, 1035, 520, 1140, 800, 1085);
+      ctx.bezierCurveTo(940, 1060, 1020, 1080, W, 1095);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Onda turquesa frontal
+      ctx.fillStyle = '#06b6d4';
+      ctx.beginPath();
+      ctx.moveTo(0, 1135);
+      ctx.bezierCurveTo(260, 1185, 620, 1085, W, 1145);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Areia dourada na base
+      const sandGrad = ctx.createLinearGradient(0, 1190, 0, H);
+      sandGrad.addColorStop(0, '#fde68a');
+      sandGrad.addColorStop(1, '#f59e0b');
+      ctx.fillStyle = sandGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 1210);
+      ctx.bezierCurveTo(360, 1170, 740, 1245, W, 1195);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5. Moldura Glassmorphism Central
+      drawRoundedRect(ctx, 64, 80, W - 128, 1055, 48);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.20)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.stroke();
+
+      // 6. Badge Superior da Data
+      const timeLabel = state.timePart && state.timePart !== '00:00' ? ` • ${state.timePart}` : '';
+      const badgeText = `🏖️ VIAGEM MARCADA • 15/01/2027${timeLabel}`;
+      ctx.font = '800 26px "Outfit", sans-serif';
+      const badgeWidth = Math.min(ctx.measureText(badgeText).width + 76, W - 200);
+      drawRoundedRect(ctx, (W - badgeWidth) / 2, 132, badgeWidth, 62, 31);
+      ctx.fillStyle = '#fde047';
+      ctx.fill();
+
+      ctx.fillStyle = '#0c4a6e';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeText, W / 2, 164);
+
+      // 7. Título da Viagem
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(3, 55, 98, 0.35)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 5;
+      ctx.font = '900 72px "Outfit", sans-serif';
+      const titleLinesCount = drawWrappedText(ctx, state.title, W / 2, 275, W - 210, 78, 2);
+
+      // Subtítulo / Destino
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '700 36px "Plus Jakarta Sans", sans-serif';
+      const destY = titleLinesCount > 1 ? 420 : 360;
+      drawWrappedText(ctx, `📍 ${state.destination}`, W / 2, destY, W - 220, 46, 2);
+
+      // Reset sombra
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // 8. Placar de Contagem Regressiva (4 Cards ou Mensagem de Grande Dia!)
+      if (state.countdown.arrived) {
+        drawRoundedRect(ctx, 125, 480, W - 250, 340, 40);
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.96)';
+        ctx.fill();
+
+        ctx.fillStyle = '#0c4a6e';
+        ctx.font = '900 62px "Outfit", sans-serif';
+        ctx.fillText('CHEGOU O GRANDE DIA!', W / 2, 605);
+        ctx.font = '800 44px "Outfit", sans-serif';
+        ctx.fillStyle = '#ea580c';
+        ctx.fillText('PARTIU PRAIA, GALERA! 🌊🥳', W / 2, 695);
+      } else {
+        // Layout 2x2 grande e super legível na prévia do WhatsApp
+        const boxW = 385;
+        const boxH = 205;
+        const gapX = 36;
+        const gapY = 32;
+        const startX = (W - (boxW * 2 + gapX)) / 2;
+        const startY = 455;
+
+        const items = [
+          { value: String(state.countdown.days).padStart(2, '0'), label: 'DIAS', accent: '#0369a1' },
+          { value: String(state.countdown.hours).padStart(2, '0'), label: 'HORAS', accent: '#0369a1' },
+          { value: String(state.countdown.minutes).padStart(2, '0'), label: 'MINUTOS', accent: '#0369a1' },
+          { value: String(state.countdown.seconds).padStart(2, '0'), label: 'SEGUNDOS', accent: '#ea580c' }
+        ];
+
+        items.forEach((item, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const bx = startX + col * (boxW + gapX);
+          const by = startY + row * (boxH + gapY);
+
+          // Sombra suave do card numérico
+          ctx.save();
+          ctx.shadowColor = 'rgba(2, 62, 115, 0.22)';
+          ctx.shadowBlur = 22;
+          ctx.shadowOffsetY = 10;
+          drawRoundedRect(ctx, bx, by, boxW, boxH, 34);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.fill();
+          ctx.restore();
+
+          // Número em destaque
+          ctx.fillStyle = item.accent;
+          ctx.font = '900 96px "Outfit", sans-serif';
+          ctx.fillText(item.value, bx + boxW / 2, by + 92);
+
+          // Rótulo
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 25px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(item.label, bx + boxW / 2, by + 166);
+        });
+
+        // Faixa extra de Sextas-feiras & Finais de Semana
+        const pillY = 935;
+        drawRoundedRect(ctx, 136, pillY, W - 272, 74, 37);
+        ctx.fillStyle = 'rgba(12, 74, 110, 0.55)';
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        const extraSummary = `🍻 Faltam ${state.countdown.fridaysLeft} sextas-feiras  •  🌴 ${state.countdown.weekendsLeft} finais de semana`;
+        ctx.fillText(extraSummary, W / 2, pillY + 38);
+      }
+
+      // 9. Frase Divertida no Rodapé do Card
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+      drawWrappedText(ctx, `"${getActivePhrase()}"`, W / 2, 1055, W - 220, 38, 2);
+
+      // 10. Assinatura na faixa de areia dourada com timestamp do clique
+      const nowStamp = new Date();
+      const stampStr = nowStamp.toLocaleDateString('pt-BR') + ' às ' + nowStamp.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      ctx.fillStyle = '#78350f';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`☀️ Status atualizado em ${stampStr} • Prepara a mala!`, W / 2, 1285);
+
+      // Converte o canvas para DataURL e Blob PNG
+      const dataUrl = canvas.toDataURL('image/png');
+      state.lastGeneratedDataUrl = dataUrl;
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 1.0));
+      state.lastGeneratedBlob = blob;
+
+      return { blob, dataUrl };
+    }
+
+    /**
+     * Monta a legenda divertida para acompanhar a imagem ou link no WhatsApp
+     */
+    function buildWhatsAppCaption() {
+      if (state.countdown.arrived) {
+        return `🏖️ *${state.title}* (${state.destination})\n\n🥳 *CHEGOU O GRANDE DIA! PARTIU PRAIA!* 🌊☀️`;
+      }
+      return (
+        `🏖️ *${state.title}*\n` +
+        `📍 ${state.destination}\n\n` +
+        `⏳ Faltam exatamente:\n` +
+        `*${state.countdown.days}d ${state.countdown.hours}h ${state.countdown.minutes}min ${state.countdown.seconds}s* para *15/01/2027*!\n` +
+        `🍻 Só mais *${state.countdown.fridaysLeft} sextas-feiras*!\n\n` +
+        `_${getActivePhrase()}_`
+      );
+    }
+
+    /**
+     * Verifica se o navegador atual suporta compartilhamento nativo de arquivos de imagem (Web Share API Level 2)
+     */
+    function canNativeShareFile(file) {
+      try {
+        return Boolean(
+          navigator.share &&
+          navigator.canShare &&
+          navigator.canShare({ files: [file] })
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /**
+     * Abre o modal de pré-visualização preenchido com a arte recém-gerada
+     */
+    function openCardPreviewModal(blob, dataUrl) {
+      els.generatedCardPreviewImg.src = dataUrl;
+
+      const caption = buildWhatsAppCaption();
+      els.btnOpenWhatsAppLink.href = `https://wa.me/?text=${encodeURIComponent(caption)}`;
+
+      // Verifica se podemos mostrar também o botão de Web Share dentro do modal
+      const file = new File([blob], 'contagem-praia-2027.png', { type: 'image/png' });
+      if (canNativeShareFile(file)) {
+        els.btnModalNativeShare.classList.remove('hidden');
+        els.btnModalNativeShare.classList.add('inline-flex');
+      } else {
+        els.btnModalNativeShare.classList.add('hidden');
+        els.btnModalNativeShare.classList.remove('inline-flex');
+      }
+
+      els.cardPreviewModal.classList.remove('hidden');
+      els.cardPreviewModal.classList.add('flex');
+    }
+
+    function closeCardPreviewModal() {
+      els.cardPreviewModal.classList.add('hidden');
+      els.cardPreviewModal.classList.remove('flex');
+    }
+
+    /**
+     * Fluxo Inteligente Principal: Gerar Imagem & Mandar no WhatsApp
+     */
+    async function handleShareStatusToWhatsApp() {
+      const originalText = els.btnShareMainText.textContent;
+      els.btnShareMainText.textContent = 'Gerando imagem da praia...';
+      els.btnShareWhatsAppImage.disabled = true;
+
+      try {
+        const { blob, dataUrl } = await renderBeachStatusCanvas();
+        const file = new File([blob], 'contagem-praia-2027.png', { type: 'image/png' });
+        const caption = buildWhatsAppCaption();
+
+        // a) No celular (fora de iframe restrito), abre direto a gaveta nativa para selecionar o WhatsApp e a conversa
+        if (canNativeShareFile(file)) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: state.title,
+              text: caption
+            });
+            showToast('Imagem pronta enviada para o compartilhamento!', '🏖️');
+            return;
+          } catch (shareErr) {
+            // Se a pessoa apenas fechou/cancelou a gaveta nativa, não abre erro
+            if (shareErr && shareErr.name === 'AbortError') {
+              return;
+            }
+            // Se falhou por restrição de iframe (ex: Google Sites), cai automaticamente para o modal!
+          }
+        }
+
+        // b) Fallback elegante (Desktop / WhatsApp Web / Google Sites iframe): abre modal com a arte pronta
+        openCardPreviewModal(blob, dataUrl);
+      } catch (err) {
+        showToast('Não foi possível gerar a imagem agora. Tente novamente.', '⚠️');
+      } finally {
+        els.btnShareMainText.textContent = originalText;
+        els.btnShareWhatsAppImage.disabled = false;
+      }
+    }
+
+    /**
+     * Botão Secundário: apenas gera e abre o modal de prévia (mesmo no celular)
+     */
+    async function handleOpenPreviewOnly() {
+      const { blob, dataUrl } = await renderBeachStatusCanvas();
+      openCardPreviewModal(blob, dataUrl);
+    }
+
+    /**
+     * Copia a imagem PNG diretamente para a área de transferência (ideal para Ctrl+V no WhatsApp Web)
+     */
+    async function handleCopyImageToClipboard() {
+      if (!state.lastGeneratedBlob) {
+        await renderBeachStatusCanvas();
+      }
+
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const item = new ClipboardItem({ 'image/png': state.lastGeneratedBlob });
+          await navigator.clipboard.write([item]);
+          showToast('Imagem copiada! Agora é só dar Ctrl+V no WhatsApp!', '📋');
+        } else {
+          showToast('Seu navegador não suporta copiar imagem direta. Use "Baixar PNG"!', '💡');
+        }
+      } catch (err) {
+        showToast('Bloqueado pelo iframe. Clique em "Baixar PNG" para anexar no WhatsApp!', '📥');
+      }
+    }
+
+    /**
+     * Baixa o arquivo PNG gerado em alta definição
+     */
+    async function handleDownloadPng() {
+      if (!state.lastGeneratedDataUrl) {
+        await renderBeachStatusCanvas();
+      }
+      const link = document.createElement('a');
+      link.download = 'operacao-praia-15-01-2027.png';
+      link.href = state.lastGeneratedDataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Imagem PNG baixada com sucesso!', '📥');
+    }
+
+    /**
+     * Controles do Modal de Configuração
+     */
+    function openSettingsModal() {
+      els.inputTripTitle.value = state.title;
+      els.inputTripDest.value = state.destination;
+      els.inputDepartureTime.value = state.timePart || '00:00';
+      els.inputCustomPhrase.value = state.customPhrase || '';
+
+      els.settingsModal.classList.remove('hidden');
+      els.settingsModal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      els.settingsModal.classList.add('hidden');
+      els.settingsModal.classList.remove('flex');
+    }
+
+    function saveSettingsFromInputs() {
+      const newTitle = els.inputTripTitle.value.trim() || CONFIG.defaultTitle;
+      const newDest = els.inputTripDest.value.trim() || CONFIG.defaultDestination;
+      const newTime = els.inputDepartureTime.value || CONFIG.defaultTimePart;
+      const newPhrase = els.inputCustomPhrase.value.trim();
+
+      state.title = newTitle;
+      state.destination = newDest;
+      state.timePart = newTime;
+      state.customPhrase = newPhrase;
+
+      persistConfiguration();
+      applyConfigurationToUI();
+      updateCountdown();
+    }
+
+    /**
+     * Inicialização de Eventos
+     */
+    function bindEvents() {
+      // Sortear próxima frase divertida
+      els.btnNextPhrase.addEventListener('click', () => {
+        state.currentPhraseIndex = (state.currentPhraseIndex + 1) % CONFIG.phrases.length;
+        els.funPhraseDisplay.textContent = `"${getActivePhrase()}"`;
+      });
+
+      // Botões principais de imagem WhatsApp
+      els.btnShareWhatsAppImage.addEventListener('click', handleShareStatusToWhatsApp);
+      els.btnPreviewCard.addEventListener('click', handleOpenPreviewOnly);
+
+      // Ações dentro do Modal de Prévia
+      els.btnClosePreviewModal.addEventListener('click', closeCardPreviewModal);
+      els.cardPreviewModal.addEventListener('click', (e) => {
+        if (e.target === els.cardPreviewModal) closeCardPreviewModal();
+      });
+
+      els.btnModalNativeShare.addEventListener('click', async () => {
+        if (!state.lastGeneratedBlob) await renderBeachStatusCanvas();
+        const file = new File([state.lastGeneratedBlob], 'contagem-praia-2027.png', { type: 'image/png' });
+        if (canNativeShareFile(file)) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: state.title,
+              text: buildWhatsAppCaption()
+            });
+          } catch (e) {}
+        }
+      });
+
+      els.btnCopyImageClipboard.addEventListener('click', handleCopyImageToClipboard);
+      els.btnDownloadImagePng.addEventListener('click', handleDownloadPng);
+
+      // Copiar link personalizado no topo
+      els.btnQuickCopyLink.addEventListener('click', async () => {
+        const shareUrl = buildShareablePageUrl();
+        const ok = await copyTextSafe(shareUrl);
+        if (ok) {
+          showToast('Link da galera copiado! Mande no grupo!', '🔗');
+        } else {
+          showToast('Não foi possível copiar automaticamente neste iframe.', '⚠️');
+        }
+      });
+
+      // Modal de Configurações (Engrenagem)
+      els.btnOpenSettings.addEventListener('click', openSettingsModal);
+      els.btnCloseSettingsModal.addEventListener('click', closeSettingsModal);
+      els.settingsModal.addEventListener('click', (e) => {
+        if (e.target === els.settingsModal) closeSettingsModal();
+      });
+
+      els.settingsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveSettingsFromInputs();
+        closeSettingsModal();
+        showToast('Configurações da viagem atualizadas!', '🌴');
+      });
+
+      els.btnSaveAndCopyLink.addEventListener('click', async () => {
+        saveSettingsFromInputs();
+        const shareUrl = buildShareablePageUrl();
+        const ok = await copyTextSafe(shareUrl);
+        closeSettingsModal();
+        if (ok) {
+          showToast('Salvo e Link da Galera copiado!', '🔗');
+        } else {
+          showToast('Configurações salvas!', '✅');
+        }
+      });
+
+      els.btnResetDefaults.addEventListener('click', () => {
+        state.title = CONFIG.defaultTitle;
+        state.destination = CONFIG.defaultDestination;
+        state.timePart = CONFIG.defaultTimePart;
+        state.customPhrase = '';
+        try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {}
+        try {
+          const cleanUrl = window.location.origin + window.location.pathname;
+          window.history.replaceState({}, '', cleanUrl);
+        } catch (e) {}
+        applyConfigurationToUI();
+        updateCountdown();
+        closeSettingsModal();
+        showToast('Valores originais restaurados!', '🔄');
+      });
+
+      // Fechar modais com tecla ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCardPreviewModal();
+          closeSettingsModal();
+        }
+      });
+    }
+
+    // Inicializa tudo assim que a página carregar
+    window.addEventListener('DOMContentLoaded', () => {
+      loadConfiguration();
+      updateCountdown();
+      bindEvents();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
